@@ -1,0 +1,192 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your sheet",
+        "description": "Share the sheet with {email} as a viewer before continuing. The link and key are stored only in Home Assistant.",
+        "data": {
+          "sheet_url": "Google Sheets link",
+          "key_file": "Service account key (JSON)"
+        },
+        "data_description": {
+          "sheet_url": "Copy it from the browser's address bar while the sheet is open.",
+          "key_file": "Leave empty if a key was already accepted."
+        }
+      },
+      "tab": {
+        "title": "Choose the tab",
+        "data": {
+          "tab_id": "Tab with the dishes"
+        },
+        "data_description": {
+          "tab_id": "The tab listing the dishes, their categories and who eats them."
+        }
+      }
+    },
+    "error": {
+      "api_disabled": "The Google Sheets API is not enabled in the Google Cloud project that owns the key.",
+      "cannot_connect": "Could not reach Google Sheets. Try again in a moment.",
+      "invalid_auth": "Google rejected the key. It may have been deleted, or the clock on this system may be wrong.",
+      "not_found": "No spreadsheet was found at this link.",
+      "not_google_sheet": "This is an Excel file stored in Drive. In Google Sheets, use File > Save as Google Sheets and link to the new copy.",
+      "tab_missing": "The selected tab no longer exists in the sheet.",
+      "no_header": "No header row was found in this tab. It needs at least a dish column and a category column.",
+      "no_people": "No people were found. Each person needs a column containing only 1 and 0.",
+      "no_dishes": "No usable dishes were found in this tab.",
+      "not_shared": "The sheet is not shared with {email}.",
+      "invalid_url": "This is not a Google Sheets link.",
+      "invalid_key": "This is not a valid service account key file.",
+      "key_required": "Upload the service account key."
+    },
+    "abort": {
+      "already_configured": "This tab is already set up.",
+      "reauth_successful": "The key was updated.",
+      "reconfigure_successful": "The settings were updated."
+    }
+  },
+  "entity": {
+    "button": {
+      "generate": {
+        "name": "Generate meal"
+      }
+    },
+    "select": {
+      "taste": {
+        "name": "Sweet or savory",
+        "state": {
+          "savory": "Savory",
+          "sweet": "Sweet",
+          "any": "Any"
+        }
+      },
+      "max_time": {
+        "name": "Maximum preparation time",
+        "state": {
+          "short": "Short",
+          "medium": "Medium",
+          "long": "Long (no limit)"
+        }
+      },
+      "max_difficulty": {
+        "name": "Maximum difficulty",
+        "state": {
+          "easy": "Easy",
+          "medium": "Medium",
+          "hard": "Hard (no limit)"
+        }
+      }
+    },
+    "sensor": {
+      "meal": {
+        "name": "Meal"
+      }
+    },
+    "switch": {
+      "protein_for_everyone": {
+        "name": "Protein for everyone"
+      },
+      "vegetable_for_everyone": {
+        "name": "Vegetable for everyone"
+      }
+    }
+  },
+  "exceptions": {
+    "api_disabled": {
+      "message": "The Google Sheets API is not enabled in the Google Cloud project that owns the key."
+    },
+    "cannot_connect": {
+      "message": "Could not reach Google Sheets. Try again in a moment."
+    },
+    "invalid_auth": {
+      "message": "Google rejected the key. It may have been deleted, or the clock on this system may be wrong."
+    },
+    "not_found": {
+      "message": "No spreadsheet was found at this link."
+    },
+    "not_google_sheet": {
+      "message": "This is an Excel file stored in Drive. In Google Sheets, use File > Save as Google Sheets and link to the new copy."
+    },
+    "tab_missing": {
+      "message": "The selected tab no longer exists in the sheet."
+    },
+    "no_header": {
+      "message": "No header row was found in this tab. It needs at least a dish column and a category column."
+    },
+    "no_people": {
+      "message": "No people were found. Each person needs a column containing only 1 and 0."
+    },
+    "no_dishes": {
+      "message": "No usable dishes were found in this tab."
+    },
+    "not_shared": {
+      "message": "The sheet is no longer shared with the service account."
+    },
+    "no_meal": {
+      "message": "No meal fits the current constraints, and relaxing any single one would not help."
+    },
+    "no_meal_blocked": {
+      "message": "No meal fits the current constraints. Relaxing any one of these would help: {blockers}."
+    },
+    "not_loaded": {
+      "message": "No matching meal planner is set up."
+    },
+    "choose_entry": {
+      "message": "Several meal planners are set up. Choose one with config_entry_id."
+    }
+  },
+  "selector": {
+    "taste": {
+      "options": {
+        "savory": "Savory",
+        "sweet": "Sweet",
+        "any": "Any"
+      }
+    },
+    "max_time": {
+      "options": {
+        "short": "Short",
+        "medium": "Medium",
+        "long": "Long (no limit)"
+      }
+    },
+    "max_difficulty": {
+      "options": {
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard (no limit)"
+      }
+    }
+  },
+  "services": {
+    "generate": {
+      "name": "Generate meal",
+      "description": "Generates a meal from the sheet. Fields left empty use the defaults set on the device.",
+      "fields": {
+        "taste": {
+          "name": "Sweet or savory",
+          "description": "The kind of meal."
+        },
+        "protein_for_everyone": {
+          "name": "Protein for everyone",
+          "description": "Require a protein dish that each person eats."
+        },
+        "vegetable_for_everyone": {
+          "name": "Vegetable for everyone",
+          "description": "Require a vegetable that each person eats. Ignored for sweet meals."
+        },
+        "max_time": {
+          "name": "Maximum preparation time",
+          "description": "The longest preparation time allowed for any dish."
+        },
+        "max_difficulty": {
+          "name": "Maximum difficulty",
+          "description": "The hardest dish allowed."
+        },
+        "config_entry_id": {
+          "name": "Meal planner",
+          "description": "Only needed if you have set up more than one."
+        }
+      }
+    }
+  }
+}

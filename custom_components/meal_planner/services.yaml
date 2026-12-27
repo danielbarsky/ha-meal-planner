@@ -1,0 +1,27 @@
+generate:
+  fields:
+    taste:
+      selector:
+        select:
+          translation_key: taste
+          options: [savory, sweet, any]
+    protein_for_everyone:
+      selector:
+        boolean:
+    vegetable_for_everyone:
+      selector:
+        boolean:
+    max_time:
+      selector:
+        select:
+          translation_key: max_time
+          options: [short, medium, long]
+    max_difficulty:
+      selector:
+        select:
+          translation_key: max_difficulty
+          options: [easy, medium, hard]
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: meal_planner

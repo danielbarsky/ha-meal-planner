@@ -1,0 +1,17 @@
+# Never commit keys, sheets or Home Assistant state
+*.json
+!custom_components/meal_planner/*.json
+!custom_components/meal_planner/translations/*.json
+!hacs.json
+*.pem
+*.key
+*.xlsx
+*.csv
+.storage/
+secrets.yaml
+.env
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

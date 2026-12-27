@@ -1,0 +1,16 @@
+{
+  "entity": {
+    "button": { "generate": { "default": "mdi:silverware-fork-knife" } },
+    "select": {
+      "max_difficulty": { "default": "mdi:chef-hat" },
+      "max_time": { "default": "mdi:timer-outline" },
+      "taste": { "default": "mdi:cupcake" }
+    },
+    "sensor": { "meal": { "default": "mdi:food" } },
+    "switch": {
+      "protein_for_everyone": { "default": "mdi:food-drumstick" },
+      "vegetable_for_everyone": { "default": "mdi:carrot" }
+    }
+  },
+  "services": { "generate": { "service": "mdi:silverware-fork-knife" } }
+}

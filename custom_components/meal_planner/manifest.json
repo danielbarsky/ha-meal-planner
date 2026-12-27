@@ -1,0 +1,13 @@
+{
+  "domain": "meal_planner",
+  "name": "Meal Planner",
+  "codeowners": ["@danielbarsky"],
+  "config_flow": true,
+  "dependencies": ["file_upload"],
+  "documentation": "https://github.com/danielbarsky/ha-meal-planner",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/danielbarsky/ha-meal-planner/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
