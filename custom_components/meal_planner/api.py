@@ -35,8 +35,8 @@ def parse_key_file(content: str) -> dict[str, str]:
     """Validate a service account key and keep only the fields we need."""
     try:
         data = json.loads(content)
-        if data["type"] != "service_account":
-            raise SheetsError("invalid_key")
+        if data.get("type") != "service_account":
+            raise SheetsError("not_service_account")
         key = {name: data[name] for name in _KEY_FIELDS}
         _sign(key)
     except SheetsError:

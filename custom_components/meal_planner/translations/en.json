@@ -36,7 +36,9 @@
       "not_shared": "The sheet is not shared with {email}.",
       "invalid_url": "This is not a Google Sheets link.",
       "invalid_key": "This is not a valid service account key file.",
-      "key_required": "Upload the service account key."
+      "key_required": "Upload the service account key.",
+      "not_service_account": "This JSON file is not a service account key. It may be an OAuth client file, like the one used for Google Calendar. Create the key under IAM & Admin > Service Accounts > Keys.",
+      "upload_expired": "The uploaded file is no longer available. Remove it and upload it again."
     },
     "abort": {
       "already_configured": "This tab is already set up.",

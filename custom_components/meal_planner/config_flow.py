@@ -29,7 +29,7 @@ from .const import (
 from .engine import SheetFormatError, parse_menu
 
 _URL_ERRORS = {"invalid_url", "not_shared", "not_found", "not_google_sheet"}
-_KEY_ERRORS = {"invalid_key", "invalid_auth"}
+_KEY_ERRORS = {"invalid_key", "not_service_account", "upload_expired", "invalid_auth"}
 
 
 class MealPlannerConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -40,24 +40,46 @@ class MealPlannerConfigFlow(ConfigFlow, domain=DOMAIN):
     def __init__(self) -> None:
         self._url = ""
         self._credentials: dict[str, str] | None = None
+        self._key_file_id: str | None = None
+        self._key_error: str | None = None
         self._spreadsheet_id = ""
         self._tabs: dict[int, str] = {}
         self._client: SheetsClient | None = None
 
     def _read_key(self, file_id: str) -> dict[str, str]:
-        with process_uploaded_file(self.hass, file_id) as path:
+        try:
+            with process_uploaded_file(self.hass, file_id) as path:
+                content = path.read_bytes()
+        except (OSError, ValueError) as err:
+            raise SheetsError("upload_expired") from err
+        try:
+            # utf-8-sig: some editors add a byte order mark when saving.
+            return parse_key_file(content.decode("utf-8-sig"))
+        except UnicodeDecodeError as err:
+            raise SheetsError("invalid_key") from err
+
+    async def _async_accept_key(self, file_id: str) -> None:
+        """Read an upload once and remember the outcome.
+
+        Home Assistant deletes the file after it is read, but its form sends
+        the same file ID again when the user retries after an error.
+        """
+        if file_id != self._key_file_id:
+            self._key_file_id = file_id
+            self._key_error = None
             try:
-                content = path.read_text(encoding="utf-8")
-            except (OSError, UnicodeDecodeError) as err:
-                raise SheetsError("invalid_key") from err
-        return parse_key_file(content)
+                self._credentials = await self.hass.async_add_executor_job(
+                    self._read_key, file_id
+                )
+            except SheetsError as err:
+                self._key_error = err.code
+        if self._key_error:
+            raise SheetsError(self._key_error)
 
     async def _async_connect(self, user_input: dict[str, Any]) -> None:
         self._url = user_input[CONF_SHEET_URL]
         if file_id := user_input.get(CONF_KEY_FILE):
-            self._credentials = await self.hass.async_add_executor_job(
-                self._read_key, file_id
-            )
+            await self._async_accept_key(file_id)
         if self._credentials is None:
             raise SheetsError("key_required")
         self._spreadsheet_id = parse_sheet_id(self._url)

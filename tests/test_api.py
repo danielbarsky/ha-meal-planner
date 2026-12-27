@@ -24,7 +24,7 @@ def test_key_file_keeps_only_what_is_needed(key_file):
 
 @pytest.mark.parametrize(
     "change",
-    [{"type": "authorized_user"}, {"private_key": "nope"}, {"client_email": None}],
+    [{"private_key": "nope"}, {"client_email": None}],
 )
 def test_bad_keys(key_file, change):
     data = {
@@ -77,3 +77,11 @@ def test_error_codes(status, error, code):
 
 def test_error_without_json():
     assert _error_code(502, None) == "cannot_connect"
+
+
+@pytest.mark.parametrize(
+    "content", ['{"installed": {}}', '{"web": {}}', '{"type": "authorized_user"}']
+)
+def test_other_google_files(content):
+    with pytest.raises(SheetsError, match="not_service_account"):
+        parse_key_file(content)
